@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luxea — Digital Wedding Invitations | Your Love Story. Beautifully Invited.</title>
+  <title>Luxea — Digital Wedding Invitations | Some Moments Deserve More Than a Card</title>
   <meta name="description" content="Luxea crafts luxury interactive digital wedding invitations with bespoke opening animations, music, countdowns, multi-event schedules, Google Maps directions, and one-tap WhatsApp RSVP." />
   <meta property="og:title" content="Luxea — Digital Wedding Invitations" />
   <meta property="og:description" content="Explore 30 original interactive wedding invitation designs crafted for Hindu, Muslim, Sikh, Christian, South Indian, North Indian, and modern celebrations." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#5F1B27" />
+  <meta name="theme-color" content="#800020" />
 
-  <!-- Editorial & Multilingual Typography -->
+  <!-- High-Contrast Editorial Display & Clean Supporting Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Gurmukhi:wght@400;600&family=Noto+Serif+Malayalam:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Italiana&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Gurmukhi:wght@400;600&family=Noto+Serif+Malayalam:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/openings.css" />
   <link rel="stylesheet" href="css/invitation.css" />
 </head>
 <body>
+  <!-- Delicate Falling Flower Petals (lightweight, non-blocking, reduced-motion safe) -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
   <!-- Sticky Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-row">
@@ -27,13 +30,14 @@
         <span class="brand-crest">L</span>
         <span>
           <span class="brand-name">Luxea</span>
-          <span class="brand-sub">Digital Invitations</span>
+          <span class="brand-sub">Digital Wedding Atelier</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#designs">Collection</a>
         <a href="#about">About</a>
-        <a href="#designs">30 Designs</a>
+        <a href="#reviews">Reviews</a>
         <a href="#process">How It Works</a>
         <a href="#packages">Packages</a>
         <a href="#faq">FAQ</a>
@@ -41,8 +45,15 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#contact" class="btn btn-whatsapp btn-sm nav-wa-btn" data-wa-general>WhatsApp Us</a>
-        <button type="button" class="mobile-menu-btn" id="openMenuBtn" aria-label="Open menu">☰</button>
+        <a href="#contact" class="wa-pill nav-wa-btn" data-wa-general aria-label="Enquire on WhatsApp">
+          <svg class="wa-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>Enquire on WhatsApp</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="openMenuBtn" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -51,80 +62,155 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
-        <span class="brand-name" style="font-size:1.45rem;">Luxea</span>
-        <button type="button" class="mobile-menu-btn" id="closeMenuBtn" aria-label="Close menu">✕</button>
+        <span class="brand-name" style="font-size:1.55rem;">Luxea</span>
+        <button type="button" class="mobile-menu-close" id="closeMenuBtn" aria-label="Close menu">✕</button>
       </div>
       <div class="mobile-drawer-links">
+        <a href="#designs">Invitation Collection</a>
         <a href="#about">About Luxea</a>
-        <a href="#designs">Explore 30 Designs</a>
+        <a href="#reviews">Love Notes</a>
         <a href="#live-links">Sample Couple Links</a>
-        <a href="#process">Ordering Process</a>
+        <a href="#process">How It Works</a>
         <a href="#packages">Packages</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact">Contact Us</a>
+        <a href="#contact">Contact</a>
       </div>
-      <a href="#contact" class="btn btn-whatsapp" data-wa-general style="margin-top:auto;">Chat on WhatsApp</a>
+      <a href="#contact" class="wa-pill wa-pill--drawer" data-wa-general>
+        <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+        <span>Enquire on WhatsApp</span>
+      </a>
     </div>
   </div>
 
   <!-- Main Content -->
   <main id="top">
-    <!-- Hero -->
+    <!-- ================= HERO SECTION — SYMMETRICAL EDITORIAL ================= -->
     <section class="hero">
-      <div class="hero-ambient" aria-hidden="true">
-        <div class="hero-orb hero-orb--gold"></div>
-        <div class="hero-orb hero-orb--rose"></div>
+      <!-- Subtle Side Floral Artwork (using attached velvet burgundy floral reference) -->
+      <div class="hero-florals" aria-hidden="true">
+        <div class="hero-floral-edge hero-floral-edge--tl"></div>
+        <div class="hero-floral-edge hero-floral-edge--br"></div>
       </div>
 
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Luxury Digital Wedding Studio</span>
-          <h1 class="hero-title">Your Love Story.<br /><em>Beautifully Invited.</em></h1>
-          <p class="hero-subtitle">Interactive wedding invitations crafted with elegance, tradition, and a touch of magic — thoughtfully designed to share effortlessly over WhatsApp, Instagram, and beyond.</p>
+      <div class="container hero-stage">
+        <!-- Left iPhone Mockup (Auto-scrolling sample invitation #1) -->
+        <div class="hero-phone-wrap hero-phone-wrap--left">
+          <div class="iphone-frame" id="heroPhoneLeft" role="button" tabindex="0" aria-label="Preview Noor-e-Nikah digital wedding invitation">
+            <div class="iphone-side-btn iphone-side-btn--l1" aria-hidden="true"></div>
+            <div class="iphone-side-btn iphone-side-btn--l2" aria-hidden="true"></div>
+            <div class="iphone-side-btn iphone-side-btn--r" aria-hidden="true"></div>
+            <div class="iphone-screen">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <div class="iphone-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="iphone-status-icons">••• ▮</span>
+              </div>
+              <div class="iphone-viewport">
+                <div class="iphone-scroll-track iphone-scroll-track--slow" id="heroPhoneLeftTrack"></div>
+              </div>
+              <div class="iphone-home-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+          <span class="hero-phone-label">Noor-e-Nikah · <em>Tap to open</em></span>
+        </div>
+
+        <!-- Central Editorial Composition -->
+        <div class="hero-center">
+          <span class="eyebrow">Luxea · Digital Wedding Atelier</span>
+          <h1 class="hero-title">
+            Some Moments Deserve<br />
+            <span class="hero-title-accent">More Than a Card.</span>
+          </h1>
+          <p class="hero-subtitle">Beautifully crafted digital wedding invitations, made to turn your special day into an unforgettable experience.</p>
 
           <div class="hero-cta-row">
-            <a href="#designs" class="btn btn-primary">Explore Designs</a>
+            <a href="#designs" class="btn btn-primary">Explore Our Collection</a>
             <a href="#process" class="btn btn-outline">Create Your Invitation</a>
-            <a href="#contact" class="btn btn-whatsapp" data-wa-general>WhatsApp Us</a>
           </div>
 
-          <div class="hero-highlights">
-            <span><i>✦</i> 30 Original Designs</span>
-            <span><i>✦</i> Unique Opening Animations</span>
-            <span><i>✦</i> Multi-Event &amp; Multilingual</span>
-            <span><i>✦</i> Zero App Download for Guests</span>
+          <div class="hero-meta-line">
+            <span>30 Original Designs</span>
+            <i aria-hidden="true">·</i>
+            <span>Interactive Openings</span>
+            <i aria-hidden="true">·</i>
+            <span>Instant WhatsApp Sharing</span>
           </div>
         </div>
 
-        <div class="hero-showcase">
-          <div class="hero-env-frame" id="heroEnvelope" role="button" tabindex="0" aria-label="Interactive invitation envelope preview — click to open full demo">
-            <span class="eyebrow" style="margin-bottom:4px;font-size:9.5px;">Tap to Experience</span>
-            <div class="hero-env-demo" aria-hidden="true">
-              <div class="h-env-back"></div>
-              <div class="h-env-letter">
-                <span class="h-env-letter-kicker">Together With Family</span>
-                <span class="h-env-letter-names">Ashi &amp; Atif</span>
-                <span class="h-env-letter-date">14 February 2027</span>
+        <!-- Right iPhone Mockup (Auto-scrolling sample invitation #2) -->
+        <div class="hero-phone-wrap hero-phone-wrap--right">
+          <div class="iphone-frame" id="heroPhoneRight" role="button" tabindex="0" aria-label="Preview Rajmahal Royale digital wedding invitation">
+            <div class="iphone-side-btn iphone-side-btn--l1" aria-hidden="true"></div>
+            <div class="iphone-side-btn iphone-side-btn--l2" aria-hidden="true"></div>
+            <div class="iphone-side-btn iphone-side-btn--r" aria-hidden="true"></div>
+            <div class="iphone-screen">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <div class="iphone-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="iphone-status-icons">••• ▮</span>
               </div>
-              <div class="h-env-front"></div>
-              <div class="h-env-flap"></div>
-              <div class="h-env-seal">A&amp;A</div>
+              <div class="iphone-viewport">
+                <div class="iphone-scroll-track iphone-scroll-track--delayed" id="heroPhoneRightTrack"></div>
+              </div>
+              <div class="iphone-home-bar" aria-hidden="true"></div>
             </div>
-            <p class="hero-showcase-caption">Hover to peek · <strong>Click to launch live demo</strong></p>
           </div>
+          <span class="hero-phone-label">Rajmahal Royale · <em>Tap to open</em></span>
         </div>
       </div>
     </section>
 
-    <!-- About Luxea -->
-    <section class="section section--alt" id="about">
+    <!-- ================= WEDDING INVITATION TEMPLATE COLLECTION ================= -->
+    <section class="section section--ivory" id="designs">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The Signature Collection</span>
+          <h2 class="section-title">Wedding Invitation<br /><em>Designs</em></h2>
+          <p class="section-lead">30 original designs for the Nikah, the Vivah, the Anand Karaj, the Mehendi, the Haldi, and every cherished celebration in between. Tap any invitation to open the live experience.</p>
+          <div class="section-head-cta">
+            <a href="#full-gallery" class="btn btn-primary">Choose a Design</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slow Seamless Horizontal iPhone Showcase (left to right) -->
+      <div class="showcase-shell" id="showcaseShell" aria-label="Moving preview of wedding invitation templates">
+        <button type="button" class="showcase-arrow showcase-arrow--prev" id="showcasePrev" aria-label="Scroll templates left">‹</button>
+        <div class="showcase-viewport" id="showcaseViewport">
+          <div class="showcase-track" id="showcaseTrack"></div>
+        </div>
+        <button type="button" class="showcase-arrow showcase-arrow--next" id="showcaseNext" aria-label="Scroll templates right">›</button>
+      </div>
+
+      <!-- Full Searchable & Filterable 30-Template Gallery (All features preserved) -->
+      <div class="container full-gallery-wrap" id="full-gallery">
+        <div class="gallery-controls">
+          <div class="gallery-search-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="templateSearch" placeholder="Search designs, traditions, animations (e.g. Nikah, Kerala, Lotus)..." aria-label="Search invitation templates" />
+            </div>
+            <span class="gallery-count" id="galleryCount">Showing 30 of 30 designs</span>
+          </div>
+
+          <div class="filter-strip" id="filterStrip" role="tablist" aria-label="Filter designs by tradition or event"></div>
+        </div>
+
+        <div class="tpl-grid" id="templateGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT LUXEA ================= -->
+    <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-story reveal">
           <span class="eyebrow">The Luxea Philosophy</span>
           <h2 class="section-title">Beyond a Static Card.<br /><em>A Living Keepsake.</em></h2>
-          <p>Traditional invitations carry immense emotion, yet a flat PDF or image rarely captures the anticipation of opening a wedding envelope with family.</p>
-          <p>Luxea transforms your wedding invitation into an intimate, interactive website. Every couple receives one personalised link featuring a custom opening animation, family wording, ceremony schedules, music, photo galleries, venue directions, live countdown, and instant WhatsApp RSVP.</p>
-          <div style="margin-top:26px;">
+          <p>Traditional invitations carry immense emotion, yet a flat PDF or image rarely captures the quiet anticipation of opening a wedding envelope with family.</p>
+          <p>Luxea transforms your invitation into an intimate, interactive website. Every couple receives one personalised link featuring a custom opening animation, family wording, ceremony schedules, music, photo galleries, venue directions, live countdown, and instant WhatsApp RSVP.</p>
+          <div style="margin-top:28px;">
             <a href="#designs" class="btn btn-outline">Browse the Collection</a>
           </div>
         </div>
@@ -154,37 +240,32 @@
       </div>
     </section>
 
-    <!-- 30 Invitation Template Gallery -->
-    <section class="section" id="designs">
+    <!-- ================= LOVE NOTES / CUSTOMER REVIEWS (DEMO PLACEHOLDER) ================= -->
+    <section class="section section--ivory" id="reviews">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">The Collection</span>
-          <h2 class="section-title">30 Original <em>Wedding Invitations</em></h2>
-          <p class="section-lead">Each template features its own palette, typography, bespoke opening animation, and culturally respectful ceremony details. Open any live demo to experience it firsthand.</p>
+          <span class="eyebrow">Kind Words</span>
+          <h2 class="section-title">Love Notes From<br /><em>Our Couples</em></h2>
+          <p class="section-lead">Every invitation tells a story. Here are a few words from the couples who trusted us with theirs.</p>
+          <p class="demo-disclaimer">Sample demo content shown during development — replace with verified client reviews before launch.</p>
         </div>
+      </div>
 
-        <div class="gallery-controls">
-          <div class="gallery-search-row">
-            <div class="search-box">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <input type="search" id="templateSearch" placeholder="Search designs, traditions, animations (e.g. Nikah, Kerala, Lotus)..." aria-label="Search invitation templates" />
-            </div>
-            <span class="gallery-count" id="galleryCount">Showing 30 of 30 designs</span>
-          </div>
-
-          <div class="filter-strip" id="filterStrip" role="tablist" aria-label="Filter designs by tradition or event"></div>
+      <div class="reviews-shell" id="reviewsShell" aria-label="Couple review carousel">
+        <button type="button" class="showcase-arrow showcase-arrow--prev" id="reviewsPrev" aria-label="Previous review">‹</button>
+        <div class="reviews-viewport" id="reviewsViewport">
+          <div class="reviews-track" id="reviewsTrack"></div>
         </div>
-
-        <div class="tpl-grid" id="templateGrid"></div>
+        <button type="button" class="showcase-arrow showcase-arrow--next" id="reviewsNext" aria-label="Next review">›</button>
       </div>
     </section>
 
-    <!-- Sample Personalised Couple URLs -->
-    <section class="section section--alt" id="live-links">
+    <!-- ================= SAMPLE PERSONALISED COUPLE URLS ================= -->
+    <section class="section" id="live-links">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Personalised Web Addresses</span>
-          <h2 class="section-title">One Unique Link <em>For Every Couple</em></h2>
+          <h2 class="section-title">One Unique Link<br /><em>For Every Couple</em></h2>
           <p class="section-lead">Your guests receive a clean, memorable wedding URL tailored solely to your names, ceremonies, photos, and RSVPs. Tap any sample link below to preview how it opens.</p>
         </div>
 
@@ -192,25 +273,25 @@
       </div>
     </section>
 
-    <!-- 12-Step Ordering Workflow -->
-    <section class="section" id="process">
+    <!-- ================= 12-STEP ORDERING WORKFLOW ================= -->
+    <section class="section section--ivory" id="process">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Seamless Ordering Journey</span>
-          <h2 class="section-title">From First Browse to <em>Going Live</em></h2>
-          <p class="section-lead">Twelve simple, transparent steps handled personally with our studio team over WhatsApp.</p>
+          <h2 class="section-title">How It <em>Works</em></h2>
+          <p class="section-lead">Twelve simple, transparent steps handled personally with our atelier over WhatsApp.</p>
         </div>
 
         <div class="steps-grid" id="stepsGrid"></div>
       </div>
     </section>
 
-    <!-- Advanced Features -->
-    <section class="section section--alt" id="features">
+    <!-- ================= ADVANCED FEATURES ================= -->
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Thoughtfully Engineered</span>
-          <h2 class="section-title">Every Detail Guests <em>Actually Need</em></h2>
+          <h2 class="section-title">Every Detail Guests<br /><em>Actually Need</em></h2>
           <p class="section-lead">Built mobile-first with clean code so invitations load fast on every phone — including slower WhatsApp connections.</p>
         </div>
 
@@ -218,12 +299,12 @@
       </div>
     </section>
 
-    <!-- Packages -->
-    <section class="section" id="packages">
+    <!-- ================= PACKAGES ================= -->
+    <section class="section section--ivory" id="packages">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Packages &amp; Pricing</span>
-          <h2 class="section-title">Tailored to Your <em>Celebration</em></h2>
+          <h2 class="section-title">Tailored to Your<br /><em>Celebration</em></h2>
           <p class="section-lead">Final pricing, hosting duration, and revision terms are shared transparently on WhatsApp before you confirm your order.</p>
         </div>
 
@@ -231,30 +312,19 @@
       </div>
     </section>
 
-    <!-- Honest Trust / Future Reviews Note -->
-    <section class="section section--alt" id="reviews">
-      <div class="container">
-        <div class="trust-banner reveal">
-          <span class="eyebrow" style="justify-content:center;">Couple Notes</span>
-          <p>“Real love stories and family feedback will be featured here as Luxea celebrates with couples across India and worldwide.”</p>
-          <small>Sample space reserved for verified client reviews — zero fake testimonials</small>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
+    <!-- ================= FAQ ================= -->
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Frequently Asked Questions</span>
-          <h2 class="section-title">Answers Before You <em>Say Yes</em></h2>
+          <h2 class="section-title">Answers Before You<br /><em>Say Yes</em></h2>
         </div>
         <div class="faq-list" id="faqList"></div>
       </div>
     </section>
 
-    <!-- Contact & Custom Enquiry -->
-    <section class="section section--alt" id="contact">
+    <!-- ================= CONTACT & CUSTOM ENQUIRY ================= -->
+    <section class="section section--ivory" id="contact">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Get In Touch</span>
@@ -276,15 +346,20 @@
               <span class="contact-label">Website Domain</span>
               <span class="contact-val" id="contactDomainDisplay">[WEBSITE_DOMAIN]</span>
             </div>
-            <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
-              <a href="#" class="btn btn-whatsapp" data-wa-general>Chat on WhatsApp</a>
-              <a href="#" class="btn btn-outline" data-wa-custom>Custom Design Enquiry</a>
+            <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="#" class="wa-pill wa-pill--solid" data-wa-general>
+                <svg class="wa-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>Enquire on WhatsApp</span>
+              </a>
+              <a href="#" class="btn btn-outline btn-sm" data-wa-custom>Custom Design Enquiry</a>
             </div>
           </div>
 
           <form class="enquiry-form reveal" id="enquiryForm">
-            <h3 style="font-family:var(--font-display);font-size:1.75rem;margin:0 0 6px;">Send a Custom Enquiry</h3>
-            <p style="font-size:0.88rem;color:var(--muted);margin:0 0 20px;">Fill a few details below and we’ll open WhatsApp with your message neatly prepared.</p>
+            <h3 class="form-heading">Send a Custom Enquiry</h3>
+            <p class="form-lead">Share a few details below and we’ll open WhatsApp with your message neatly prepared.</p>
 
             <div class="form-grid form-grid--2">
               <div class="field">
@@ -319,26 +394,27 @@
               <textarea id="eqNotes" rows="3" placeholder="Tell us about your events, preferred language, photos, or ideas..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">Continue to WhatsApp →</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px;">Continue to WhatsApp →</button>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Refined Light White & Burgundy Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <p class="footer-brand">Luxea</p>
-          <p class="footer-copy">Digital wedding invitation studio crafting interactive, culturally respectful, and unforgettable online invitations for couples worldwide.</p>
+          <p class="footer-copy">Digital wedding invitation atelier crafting interactive, culturally respectful, and unforgettable online invitations for couples worldwide.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
           <a href="#designs">All 30 Designs</a>
+          <a href="#reviews">Love Notes</a>
           <a href="#live-links">Sample Couple Links</a>
-          <a href="#process">Ordering Process</a>
+          <a href="#process">How It Works</a>
           <a href="#packages">Packages</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -351,21 +427,23 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="footerYear">2026</span> Luxea Digital Wedding Invitations. All rights reserved.</span>
-        <span>Built mobile-first · Deployment-ready for your custom domain</span>
+        <span>Crafted mobile-first · Deployment-ready for your custom domain</span>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Sticky Action Bar -->
-  <div class="mobile-sticky-cta" aria-label="Quick actions">
-    <a href="#designs" class="btn btn-outline">30 Designs</a>
-    <a href="#" class="btn btn-whatsapp" data-wa-general>WhatsApp Us</a>
-  </div>
+  <!-- Discreet Floating WhatsApp Enquiry Button -->
+  <a href="#" class="wa-float" data-wa-general aria-label="Enquire on WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span>Enquire on WhatsApp</span>
+  </a>
 
   <!-- Toast Notice -->
   <div class="lux-toast" id="luxToast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (classic deferred order works both over HTTP and directly on disk) -->
+  <!-- Scripts (preserved classic deferred loading order) -->
   <script defer src="js/config.js"></script>
   <script defer src="js/templates.js"></script>
   <script defer src="js/couples.js"></script>

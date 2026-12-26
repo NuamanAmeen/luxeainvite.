@@ -1,8 +1,8 @@
 /* ==========================================================================
    LUXEA — MAIN APPLICATION CONTROLLER
-   Handles rendering of 30 templates, filtering & search, FAQ accordion,
-   custom WhatsApp enquiry builder, clean-URL & hash routing for individual
-   couple links, and scroll reveal animations.
+   Handles falling petals, hero auto-scrolling iPhones, horizontal iPhone
+   template showcase, 5-card review carousel, 30-template filterable gallery,
+   FAQ accordion, WhatsApp enquiry builder, and clean-URL/hash routing.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -23,6 +23,29 @@ document.addEventListener('DOMContentLoaded', () => {
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 3200);
+  }
+
+  /* ---------- Delicate Falling Flower Petals (low density, non-blocking) ---------- */
+  const petalsLayer = document.getElementById('petalsLayer');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (petalsLayer && !reducedMotion) {
+    const petalConfigs = [
+      { x: 10, color: '#800020', w: 10, h: 13, dur: 17, delay: -2, s1: 28, s2: -18, s3: 14, a: 0.44 },
+      { x: 22, color: '#E8C9D0', w: 12, h: 15, dur: 20, delay: -9, s1: -24, s2: 22, s3: -12, a: 0.62 },
+      { x: 35, color: '#B86B7C', w: 9, h: 12, dur: 19, delay: -5, s1: 30, s2: -22, s3: 20, a: 0.45 },
+      { x: 48, color: '#E8C9D0', w: 11, h: 14, dur: 22, delay: -14, s1: -20, s2: 26, s3: -14, a: 0.56 },
+      { x: 56, color: '#800020', w: 9, h: 11, dur: 18, delay: -3, s1: 22, s2: -28, s3: 16, a: 0.36 },
+      { x: 69, color: '#D9A7B2', w: 11, h: 14, dur: 21, delay: -11, s1: -26, s2: 18, s3: -10, a: 0.52 },
+      { x: 82, color: '#B86B7C', w: 10, h: 13, dur: 19, delay: -7, s1: 24, s2: -20, s3: 12, a: 0.42 },
+      { x: 91, color: '#E8C9D0', w: 12, h: 15, dur: 23, delay: -16, s1: -28, s2: 16, s3: -18, a: 0.55 },
+      { x: 16, color: '#D9A7B2', w: 8, h: 11, dur: 24, delay: -19, s1: 20, s2: -14, s3: 16, a: 0.46 },
+      { x: 43, color: '#9E3A50', w: 9, h: 12, dur: 21, delay: -12, s1: -18, s2: 24, s3: -12, a: 0.34 },
+      { x: 75, color: '#E8C9D0', w: 10, h: 13, dur: 20, delay: -4, s1: 26, s2: -18, s3: 10, a: 0.58 },
+      { x: 95, color: '#800020', w: 8, h: 10, dur: 22, delay: -15, s1: -22, s2: 14, s3: -10, a: 0.32 }
+    ];
+    petalsLayer.innerHTML = petalConfigs.map((pt) => (
+      `<span class="falling-petal" style="--x:${pt.x}%;--petal-color:${pt.color};--w:${pt.w}px;--h:${pt.h}px;--dur:${pt.dur}s;--delay:${pt.delay}s;--sway1:${pt.s1}px;--sway2:${pt.s2}px;--sway3:${pt.s3}px;--alpha:${pt.a};"></span>`
+    )).join('');
   }
 
   /* ---------- Hydrate central config contact placeholders ---------- */
@@ -91,52 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === drawer || e.target.tagName === 'A') closeDrawer();
   });
 
-  /* ---------- Hero interactive envelope preview ---------- */
-  const heroEnv = document.getElementById('heroEnvelope');
-  if (heroEnv) {
-    const launchHeroDemo = () => {
-      const sample = templates.find((t) => t.id === '26-velvet-envelope') || templates[0];
-      if (sample) openTemplatePreview(sample);
-    };
-    heroEnv.addEventListener('click', launchHeroDemo);
-    heroEnv.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        launchHeroDemo();
-      }
-    });
-  }
-
-  /* ---------- Render filter pills ---------- */
-  const filterStrip = document.getElementById('filterStrip');
-  filterStrip.innerHTML = filters.map((f) => `
-    <button type="button" class="filter-pill ${f.id === activeFilter ? 'is-active' : ''}" data-filter="${f.id}" role="tab" aria-selected="${f.id === activeFilter}">
-      ${f.label}
-    </button>
-  `).join('');
-
-  filterStrip.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-filter]');
-    if (!btn) return;
-    activeFilter = btn.getAttribute('data-filter');
-    filterStrip.querySelectorAll('.filter-pill').forEach((p) => {
-      const match = p.getAttribute('data-filter') === activeFilter;
-      p.classList.toggle('is-active', match);
-      p.setAttribute('aria-selected', String(match));
-    });
-    renderTemplates();
-  });
-
-  /* ---------- Search ---------- */
-  const searchInput = document.getElementById('templateSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderTemplates();
-    });
-  }
-
-  /* ---------- Open preview helper ---------- */
+  /* ---------- Open preview & couple invite helpers ---------- */
   function openTemplatePreview(template) {
     if (window.history && window.location.protocol !== 'file:') {
       window.history.pushState({ view: 'preview', slug: template.slug }, '', `#preview/${template.slug}`);
@@ -170,6 +148,212 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
+  /* ---------- Hero Auto-Scrolling iPhone Mockups ---------- */
+  function buildMiniInviteHTML(tpl) {
+    const p = tpl.palette;
+    const eventsHTML = (tpl.events || []).slice(0, 3).map((ev) => `
+      <div class="mini-inv-event" style="background:${p.surfaceAlt};border:1px solid ${p.border};">
+        <strong style="color:${p.ink};">${ev.name}</strong>
+        <span style="color:${p.muted};">${ev.date} · ${ev.time}</span>
+      </div>
+    `).join('');
+
+    const content = `
+      <div class="mini-inv-wrap" style="background:${p.bg};color:${p.ink};">
+        <div class="mini-inv-block">
+          <span class="mini-inv-kicker" style="color:${p.accent};">${tpl.greeting}</span>
+          <div class="mini-inv-names">
+            ${tpl.couple.first}
+            <span class="mini-inv-amp" style="color:${p.accent};">&amp;</span>
+            ${tpl.couple.second}
+          </div>
+          <p class="mini-inv-text" style="color:${p.muted};">${tpl.family}</p>
+          <span class="mini-inv-date-box" style="background:${p.surfaceAlt};border:1px solid ${p.border};color:${p.ink};">${tpl.dateDisplay}</span>
+        </div>
+
+        <div class="mini-inv-block" style="padding-top:18px;">
+          <div class="mini-inv-art">${window.LuxeaArt.thumbnailSVG(tpl)}</div>
+          <p class="mini-inv-text" style="color:${p.muted};">${tpl.message}</p>
+        </div>
+
+        <div class="mini-inv-block" style="padding-top:18px;">
+          <span class="mini-inv-kicker" style="color:${p.accent};">Event Schedule</span>
+          ${eventsHTML}
+        </div>
+
+        <div class="mini-inv-block" style="padding-top:18px;padding-bottom:28px;">
+          <span class="mini-inv-kicker" style="color:${p.accent};">Venue &amp; RSVP</span>
+          <p class="mini-inv-text" style="color:${p.ink};font-weight:600;margin-bottom:4px;">${tpl.venue.name}</p>
+          <p class="mini-inv-text" style="color:${p.muted};">${tpl.venue.address}</p>
+          <span class="mini-inv-btn" style="background:${p.accent};">RSVP on WhatsApp</span>
+        </div>
+      </div>
+    `;
+    // Duplicated twice for a perfectly seamless vertical infinite loop
+    return content + content;
+  }
+
+  function wireHeroPhone(frameId, trackId, tplId) {
+    const frame = document.getElementById(frameId);
+    const track = document.getElementById(trackId);
+    const tpl = templates.find((t) => t.id === tplId) || templates[0];
+    if (!frame || !track || !tpl) return;
+    track.innerHTML = buildMiniInviteHTML(tpl);
+    const openFn = () => openTemplatePreview(tpl);
+    frame.addEventListener('click', openFn);
+    frame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openFn();
+      }
+    });
+  }
+
+  wireHeroPhone('heroPhoneLeft', 'heroPhoneLeftTrack', '13-noor-e-nikah');
+  wireHeroPhone('heroPhoneRight', 'heroPhoneRightTrack', '01-rajmahal-royale');
+
+  /* ---------- Horizontal Left-to-Right iPhone Template Showcase ---------- */
+  const showcaseTrack = document.getElementById('showcaseTrack');
+  const showcaseShell = document.getElementById('showcaseShell');
+  const showcaseViewport = document.getElementById('showcaseViewport');
+  const showcasePrev = document.getElementById('showcasePrev');
+  const showcaseNext = document.getElementById('showcaseNext');
+
+  if (showcaseTrack) {
+    const featured = [
+      '01-rajmahal-royale', '07-kasavu-grace', '09-kolam-kalyanam',
+      '11-bengali-shubho-bibaho', '12-royal-rajasthani-vivah', '13-noor-e-nikah',
+      '14-moonlit-nikah', '16-noor-garden', '19-mehfil-e-ishq',
+      '21-phulkari-celebration', '23-chapel-of-love', '26-velvet-envelope',
+      '27-the-love-story', '28-wedding-newspaper', '29-celestial-wedding',
+      '30-grand-celebration'
+    ].map((id) => templates.find((t) => t.id === id)).filter(Boolean);
+
+    const cardHTML = (t) => `
+      <div class="showcase-phone-card" data-preview="${t.id}" role="button" tabindex="0" aria-label="Preview ${t.name}">
+        <div class="mini-device">
+          <div class="mini-device-screen">
+            <div class="mini-device-island" aria-hidden="true"></div>
+            ${window.LuxeaArt.thumbnailSVG(t)}
+          </div>
+        </div>
+        <h3 class="showcase-card-title">${t.name}</h3>
+        <span class="showcase-card-sub">${t.traditionLabel}</span>
+      </div>
+    `;
+
+    // Duplicate list for seamless infinite left-to-right marquee
+    showcaseTrack.innerHTML = featured.map(cardHTML).join('') + featured.map(cardHTML).join('');
+
+    showcaseTrack.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-preview]');
+      if (!card) return;
+      const tpl = templates.find((t) => t.id === card.getAttribute('data-preview'));
+      if (tpl) openTemplatePreview(tpl);
+    });
+
+    showcaseTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-preview]');
+        if (!card) return;
+        e.preventDefault();
+        const tpl = templates.find((t) => t.id === card.getAttribute('data-preview'));
+        if (tpl) openTemplatePreview(tpl);
+      }
+    });
+
+    // Seamlessly hand off from CSS marquee to manual scroll on arrow click or touch
+    const bindManualScroll = (shell, viewport, track, prevBtn, nextBtn, stepPx) => {
+      if (!shell || !viewport || !track) return;
+      let handedOff = false;
+      const handOffToScroll = () => {
+        if (handedOff) return;
+        handedOff = true;
+        const style = window.getComputedStyle(track);
+        const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? 'none' : style.transform);
+        const currentOffset = -matrix.m41;
+        shell.classList.add('is-paused');
+        track.style.animation = 'none';
+        track.style.transform = 'none';
+        viewport.scrollLeft = Math.max(0, currentOffset);
+      };
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        handOffToScroll();
+        viewport.scrollBy({ left: -stepPx, behavior: 'smooth' });
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        handOffToScroll();
+        viewport.scrollBy({ left: stepPx, behavior: 'smooth' });
+      });
+      viewport.addEventListener('touchstart', handOffToScroll, { passive: true });
+    };
+
+    bindManualScroll(showcaseShell, showcaseViewport, showcaseTrack, showcasePrev, showcaseNext, 260);
+    window.__luxeaBindManualScroll = bindManualScroll;
+  }
+
+  /* ---------- 5-Card Customer Review Carousel (Demo Content) ---------- */
+  const reviewsTrack = document.getElementById('reviewsTrack');
+  const reviewsShell = document.getElementById('reviewsShell');
+  const reviewsViewport = document.getElementById('reviewsViewport');
+  const reviewsPrev = document.getElementById('reviewsPrev');
+  const reviewsNext = document.getElementById('reviewsNext');
+
+  if (reviewsTrack) {
+    const demoReviews = cfg.demoReviews || [];
+    const renderReviewCard = (rev) => `
+      <article class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="review-demo-tag">Demo Sample</span>
+          </div>
+          <p class="review-quote" style="margin-top:16px;">“${rev.quote}”</p>
+        </div>
+        <div class="review-author">
+          <span class="review-name">${rev.name}</span>
+          <span class="review-meta">${rev.date}</span>
+        </div>
+      </article>
+    `;
+
+    // Duplicate 5 cards for seamless left-to-right loop
+    reviewsTrack.innerHTML = demoReviews.map(renderReviewCard).join('') + demoReviews.map(renderReviewCard).join('');
+
+    if (window.__luxeaBindManualScroll) {
+      window.__luxeaBindManualScroll(reviewsShell, reviewsViewport, reviewsTrack, reviewsPrev, reviewsNext, 360);
+    }
+  }
+
+  /* ---------- Render filter pills ---------- */
+  const filterStrip = document.getElementById('filterStrip');
+  filterStrip.innerHTML = filters.map((f) => `
+    <button type="button" class="filter-pill ${f.id === activeFilter ? 'is-active' : ''}" data-filter="${f.id}" role="tab" aria-selected="${f.id === activeFilter}">
+      ${f.label}
+    </button>
+  `).join('');
+
+  filterStrip.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    activeFilter = btn.getAttribute('data-filter');
+    filterStrip.querySelectorAll('.filter-pill').forEach((p) => {
+      const match = p.getAttribute('data-filter') === activeFilter;
+      p.classList.toggle('is-active', match);
+      p.setAttribute('aria-selected', String(match));
+    });
+    renderTemplates();
+  });
+
+  /* ---------- Search ---------- */
+  const searchInput = document.getElementById('templateSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderTemplates();
+    });
+  }
+
   /* ---------- Render 30 templates grid ---------- */
   const grid = document.getElementById('templateGrid');
   const countEl = document.getElementById('galleryCount');
@@ -189,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!filtered.length) {
       grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-        <p style="font-family:var(--font-display);font-size:1.5rem;margin:0 0 8px;">No matching designs found</p>
+        <p style="font-family:var(--font-display);font-size:1.6rem;margin:0 0 8px;color:var(--ink);">No matching designs found</p>
         <p style="margin:0 0 18px;">Try another keyword or clear your filter to browse all 30 original invitations.</p>
         <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Show All 30 Designs</button>
       </div>`;
@@ -289,13 +473,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- 12-Step Ordering Process ---------- */
   const steps = [
-    ['Visit Luxea', 'Explore our serene luxury studio experience on any phone or desktop.'],
+    ['Visit Luxea', 'Explore our serene luxury atelier experience on any phone or desktop.'],
     ['Browse 30 Designs', 'Filter by tradition, wedding ceremony, style, or opening animation.'],
     ['Open a Live Preview', 'Experience the real interactive opening and full scrolling invitation.'],
     ['Choose Your Template', 'Pick the design that best reflects your love story and family heritage.'],
     ['Tap Order on WhatsApp', 'WhatsApp opens instantly with your chosen template number and name.'],
     ['Share Wedding Details', 'Send us your wording, dates, venues, ceremonies, photos, and song choice.'],
-    ['Luxea Personalises It', 'Our studio crafts every section, language script, map link, and animation.'],
+    ['Luxea Personalises It', 'Our atelier crafts every section, language script, map link, and animation.'],
     ['Private Preview Link', 'You receive a private link to inspect on your own phone first.'],
     ['Review & Approve', 'Request refinements until every single detail feels just right.'],
     ['Invitation Goes Live', 'Your wedding link is published cleanly and optimised for mobile sharing.'],
@@ -353,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <ul class="pkg-list">
           ${pkg.features.map((f) => `<li>${f}</li>`).join('')}
         </ul>
-        <a href="${cfg.buildWhatsAppUrl(pkg.whatsappMessage)}" target="_blank" rel="noopener noreferrer" class="btn ${pkg.featured ? 'btn-whatsapp' : 'btn-primary'}" style="width:100%;">
+        <a href="${cfg.buildWhatsAppUrl(pkg.whatsappMessage)}" target="_blank" rel="noopener noreferrer" class="btn ${pkg.featured ? 'btn-primary' : 'btn-outline'}" style="width:100%;">
           ${pkg.ctaLabel}
         </a>
       </article>
