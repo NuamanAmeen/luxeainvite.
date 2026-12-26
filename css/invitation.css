@@ -1,0 +1,679 @@
+/* ==========================================================================
+   LUXEA — FULL WEDDING INVITATION EXPERIENCE STYLES
+   Driven dynamically by each template's palette, font pairing & layout variant.
+   ========================================================================== */
+
+.inv-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--inv-bg, #FBF6EE);
+  color: var(--inv-ink, #2A1B16);
+  font-family: var(--inv-body, 'Plus Jakarta Sans', sans-serif);
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Sticky top bar inside preview / live invite */
+.inv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--inv-topbar-bg, rgba(251, 246, 238, 0.92));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--inv-border);
+}
+
+.inv-topbar-left,
+.inv-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inv-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--inv-border);
+  background: transparent;
+  color: var(--inv-ink);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.inv-top-btn:hover {
+  background: var(--inv-accent-soft);
+  transform: translateY(-1px);
+}
+
+.inv-top-btn--primary {
+  background: var(--inv-accent);
+  color: #FFFFFF;
+  border-color: var(--inv-accent);
+}
+
+.inv-top-btn--primary:hover {
+  filter: brightness(1.08);
+  background: var(--inv-accent);
+}
+
+.inv-top-meta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .inv-top-meta { display: inline-block; }
+  .inv-topbar { padding: 12px 28px; }
+}
+
+/* Canvas container */
+.inv-canvas {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 18px 110px;
+  position: relative;
+}
+
+/* Outer frame for royal / temple variants */
+.inv-card-frame {
+  position: relative;
+  background: var(--inv-surface);
+  border: 1px solid var(--inv-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(24, 15, 10, 0.08);
+}
+
+.inv-shell--royal-framed .inv-card-frame {
+  border-width: 1.5px;
+  border-radius: 6px;
+  outline: 1px solid var(--inv-border);
+  outline-offset: -10px;
+}
+
+.inv-shell--newspaper .inv-card-frame {
+  border-radius: 0;
+  border: 1.5px solid var(--inv-ink);
+  box-shadow: none;
+}
+
+.inv-shell--arch-portrait .inv-hero-inner {
+  border: 1px solid var(--inv-border);
+  border-radius: 260px 260px 16px 16px;
+  padding: 72px 28px 54px;
+  max-width: 580px;
+  margin: 0 auto;
+  background: var(--inv-surface-alt);
+}
+
+.inv-corner {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 2;
+}
+.inv-corner--tl { top: 10px; left: 10px; }
+.inv-corner--tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.inv-corner--bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.inv-corner--br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+/* Language switcher pills */
+.inv-lang-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--inv-border);
+  background: var(--inv-surface);
+  margin-bottom: 22px;
+}
+
+.inv-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--inv-muted);
+  font-size: 11.5px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.inv-lang-btn.is-active {
+  background: var(--inv-accent);
+  color: #FFFFFF;
+}
+
+/* Section base rhythm */
+.inv-sec {
+  padding: 56px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.inv-sec + .inv-sec {
+  border-top: 1px solid var(--inv-border);
+}
+
+.inv-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--inv-accent2, var(--inv-accent));
+  margin-bottom: 12px;
+}
+
+.inv-heading {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--inv-ink);
+  margin: 0 0 14px;
+}
+
+.inv-divider {
+  width: min(240px, 72%);
+  height: auto;
+  margin: 18px auto 22px;
+  display: block;
+}
+
+.inv-floral-spray {
+  width: min(200px, 68%);
+  height: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+/* Section 1: Hero Couple Names */
+.inv-hero {
+  padding: 64px 24px 56px;
+}
+
+.inv-shell--newspaper .inv-hero {
+  border-bottom: 3px double var(--inv-ink);
+  padding: 40px 24px 36px;
+}
+
+.inv-greeting {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+  margin: 0 0 12px;
+}
+
+.inv-couple-names {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: clamp(2.65rem, 8.5vw, 4.7rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--inv-ink);
+  margin: 12px 0;
+}
+
+.inv-amp {
+  display: block;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 0.85em;
+  color: var(--inv-accent);
+  margin: 2px 0;
+  font-weight: 400;
+}
+
+.inv-family {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--inv-muted);
+  max-width: 560px;
+  margin: 0 auto 16px;
+}
+
+.inv-lead-msg {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: clamp(1.18rem, 2.8vw, 1.42rem);
+  line-height: 1.65;
+  color: var(--inv-ink);
+  max-width: 590px;
+  margin: 10px auto 0;
+}
+
+.inv-hero-date-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 26px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--inv-border);
+  background: var(--inv-surface-alt);
+}
+
+.inv-hero-date-main {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.inv-hero-date-sub {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+
+.inv-sacred-note {
+  margin: 18px auto 0;
+  max-width: 480px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--inv-muted);
+  opacity: 0.85;
+}
+
+/* Section 5: Live Countdown */
+.inv-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 112px));
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.inv-cd-box {
+  background: var(--inv-surface-alt);
+  border: 1px solid var(--inv-border);
+  border-radius: 12px;
+  padding: 16px 8px;
+}
+
+.inv-cd-num {
+  display: block;
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--inv-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-cd-lbl {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+
+.inv-cd-passed {
+  margin-top: 16px;
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--inv-accent);
+}
+
+/* Section 6: Events Schedule */
+.inv-events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+@media (min-width: 680px) {
+  .inv-events-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.inv-event-card {
+  background: var(--inv-surface-alt);
+  border: 1px solid var(--inv-border);
+  border-radius: 14px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.25s ease;
+}
+
+.inv-event-card:hover {
+  transform: translateY(-2px);
+}
+
+.inv-event-date {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+}
+
+.inv-event-name {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  margin: 4px 0 6px;
+  color: var(--inv-ink);
+}
+
+.inv-event-meta {
+  font-size: 0.86rem;
+  color: var(--inv-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.inv-event-dress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--inv-ink);
+  background: var(--inv-accent-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-top: 6px;
+  width: fit-content;
+}
+
+.inv-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+.inv-link-btn:hover { text-decoration: underline; }
+
+/* Section 7: Love Story Timeline */
+.inv-timeline {
+  max-width: 580px;
+  margin: 28px auto 0;
+  text-align: left;
+  position: relative;
+  padding-left: 26px;
+  border-left: 1px solid var(--inv-border);
+}
+
+.inv-story-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.inv-story-item:last-child { padding-bottom: 0; }
+
+.inv-story-item::before {
+  content: '';
+  position: absolute;
+  left: -31.5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--inv-accent);
+  box-shadow: 0 0 0 4px var(--inv-surface);
+}
+
+.inv-story-year {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+}
+
+.inv-story-title {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.32rem;
+  margin: 4px 0 6px;
+}
+
+.inv-story-text {
+  font-size: 0.9rem;
+  color: var(--inv-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Gallery plates */
+.inv-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.inv-art-plate {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--inv-border);
+  background: var(--inv-surface-alt);
+}
+
+.inv-art-plate svg,
+.inv-art-plate img {
+  width: 100%;
+  display: block;
+}
+
+.inv-art-caption {
+  display: block;
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+
+/* Section 8: Venue Card */
+.inv-venue-card {
+  background: var(--inv-surface-alt);
+  border: 1px solid var(--inv-border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  max-width: 560px;
+  margin: 22px auto 0;
+}
+
+.inv-venue-name {
+  font-family: var(--inv-display, 'Cormorant Garamond', serif);
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+.inv-venue-addr {
+  font-size: 0.92rem;
+  color: var(--inv-muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.inv-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.inv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--inv-accent);
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.inv-btn:hover { transform: translateY(-2px); }
+
+.inv-btn--solid {
+  background: var(--inv-accent);
+  color: #FFFFFF;
+}
+
+.inv-btn--outline {
+  background: transparent;
+  color: var(--inv-accent);
+}
+
+/* Section 9: RSVP choices */
+.inv-rsvp-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 22px;
+}
+
+.inv-rsvp-chip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--inv-border);
+  background: var(--inv-surface-alt);
+  color: var(--inv-ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inv-rsvp-chip.is-selected {
+  background: var(--inv-accent);
+  color: #FFFFFF;
+  border-color: var(--inv-accent);
+}
+
+.inv-qr-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 16px;
+}
+
+.inv-share-url {
+  font-size: 12px;
+  color: var(--inv-muted);
+  word-break: break-all;
+  max-width: 340px;
+}
+
+/* Floating Music Control Bar */
+.inv-music-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--inv-surface);
+  color: var(--inv-ink);
+  border: 1px solid var(--inv-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  max-width: calc(100vw - 24px);
+}
+
+.inv-music-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--inv-accent);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.inv-music-btn--ghost {
+  background: var(--inv-accent-soft);
+  color: var(--inv-ink);
+}
+
+.inv-music-label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--inv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.inv-footer-brand {
+  margin-top: 26px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+  opacity: 0.78;
+}
+
+.inv-footer-brand strong {
+  color: var(--inv-accent);
+  font-weight: 600;
+}
+
+/* Multilingual Indic/Arabic font helpers */
+.lang-ml { font-family: 'Noto Serif Malayalam', 'Cormorant Garamond', serif; }
+.lang-hi { font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif; }
+.lang-ta { font-family: 'Noto Serif Tamil', 'Cormorant Garamond', serif; }
+.lang-bn { font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif; }
+.lang-pa { font-family: 'Noto Serif Gurmukhi', 'Cormorant Garamond', serif; }
+.lang-ur { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; line-height: 2.1; }
