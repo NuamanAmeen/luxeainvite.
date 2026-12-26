@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cardHTML = (t) => `
       <div class="showcase-phone-card" data-preview="${t.id}" role="button" tabindex="0" aria-label="Preview ${t.name}">
         <div class="mini-device">
-          <div class="mini-device-screen">
+          <div class="mini-device-screen" style="--screen-bg:${t.palette.openingBg};">
             <div class="mini-device-island" aria-hidden="true"></div>
             ${window.LuxeaArt.thumbnailSVG(t)}
           </div>
@@ -397,17 +397,34 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <article class="tpl-card" data-template-id="${t.id}">
           <div class="tpl-media" data-preview="${t.id}" role="button" tabindex="0" aria-label="Preview ${t.name}">
-            ${window.LuxeaArt.thumbnailSVG(t)}
-            <span class="tpl-num-badge">NO. ${t.number}</span>
-            <span class="tpl-open-badge">✦ ${t.openingLabel}</span>
+            <span class="tpl-num-badge">NO. ${t.number} · ${t.traditionLabel.split(' ')[0]}</span>
+            <span class="tpl-new-badge">✦ LIVE</span>
+            <div class="tpl-card-phone">
+              <div class="tpl-card-phone-screen" style="--screen-bg:${t.palette.openingBg};">
+                <div class="tpl-card-phone-island" aria-hidden="true"></div>
+                ${window.LuxeaArt.thumbnailSVG(t)}
+              </div>
+            </div>
+            <span class="tpl-open-badge">👁 Preview</span>
           </div>
           <div class="tpl-body">
-            <span class="tpl-cat">${t.traditionLabel}</span>
-            <h3 class="tpl-name">${t.name}</h3>
+            <div class="tpl-title-row">
+              <h3 class="tpl-name">${t.name}</h3>
+              <span class="tpl-swatches" aria-hidden="true">
+                <span class="tpl-swatch" style="background:${t.palette.accent};"></span>
+                <span class="tpl-swatch" style="background:${t.palette.accent2 || t.palette.bg};"></span>
+              </span>
+            </div>
             <p class="tpl-desc">${t.description}</p>
+            <div class="tpl-highlights">
+              <span class="tpl-chip">✓ ${t.openingLabel}</span>
+              <span class="tpl-chip">✓ Multi-Event</span>
+              <span class="tpl-chip">✓ Live Countdown</span>
+              <span class="tpl-chip">✓ WhatsApp RSVP</span>
+            </div>
             <div class="tpl-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-preview="${t.id}">Preview</button>
-              <a href="${orderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Select Design</a>
+              <button type="button" class="btn btn-outline btn-sm" data-preview="${t.id}">Live demo</button>
+              <a href="${orderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Select Design →</a>
             </div>
           </div>
         </article>

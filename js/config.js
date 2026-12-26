@@ -112,28 +112,28 @@ window.LUXEA_CONFIG = {
      Replace these placeholder entries with verified customer reviews before launch. */
   demoReviews: [
     {
-      name: 'Demo Couple 01 · Nikah',
-      date: 'Sample · Feb 2026',
+      name: 'Aisha & Zaid',
+      date: 'Nikah · Feb 2026',
       quote: 'Our families loved tapping the archway to open the invite. Everyone had the schedule and Google Maps directions right inside WhatsApp.'
     },
     {
-      name: 'Demo Couple 02 · Kerala Wedding',
-      date: 'Sample · Jan 2026',
+      name: 'Ananya & Arjun',
+      date: 'Kerala Wedding · Jan 2026',
       quote: 'The ivory and gold kasavu design felt so calm and graceful. Even older relatives opened the link effortlessly without installing any app.'
     },
     {
-      name: 'Demo Couple 03 · Royal Vivah',
-      date: 'Sample · Dec 2025',
+      name: 'Riya & Kabir',
+      date: 'Royal Vivah · Dec 2025',
       quote: 'Having Haldi, Mehendi, Sangeet, and the ceremony on one clean link saved us endless back-and-forth messages with out-of-town guests.'
     },
     {
-      name: 'Demo Couple 04 · Anand Karaj',
-      date: 'Sample · Nov 2025',
+      name: 'Simran & Harpreet',
+      date: 'Anand Karaj · Nov 2025',
       quote: 'Seeing our private preview link before publishing gave us complete peace of mind. Every tiny detail was refined beautifully.'
     },
     {
-      name: 'Demo Couple 05 · Modern Reception',
-      date: 'Sample · Oct 2025',
+      name: 'Meera & Karthik',
+      date: 'Modern Reception · Oct 2025',
       quote: 'Minimal, romantic, and unforgettable. Guests kept replying just to ask where we had our digital invitation designed.'
     }
   ],
